@@ -1,16 +1,17 @@
 # ScreenshotOne CLI
 
-A command line interface for the [ScreenshotOne API](https://screenshotone.com/) - one of the best screenshot APIs for developers.
+A command line interface to integrate [ScreenshotOne (the screenshot API for developers)](https://screenshotone.com/) into your workflows.
 
-## Features
+ScreenshotOne is [one of the best screenshot APIs](https://screenshotone.com/blog/best-screenshot-apis/), it supports:
 
-- Take screenshots of URLs, HTML, or Markdown
-- Generate PDFs from web pages
-- Create full-page screenshots
-- Record scrolling videos and animations
-- All 80+ API options available as CLI flags
-- Output to file, stdout, or JSON
-- Docker support
+-   rendering (full page, too) screenshots of URLs, including HTML and Markdown;
+-   rendering (PDFs of URLs or from HTML)[https://screenshotone.com/pdf-generation-api/];
+-   rendering [scrolling screenshots of URLs](https://screenshotone.com/scrolling-screenshots/);
+-   rendering short videos of URLs;
+-   blocking chat, banners and ads;
+-   and many more.
+
+Check the [ScreenshotOne documentation](https://screenshotone.com/docs/) for more details.
 
 ## Installation
 
@@ -41,8 +42,8 @@ Create `~/.screenshotone/config.json`:
 
 ```json
 {
-  "access_key": "your-access-key",
-  "secret_key": "your-secret-key"
+    "access_key": "your-access-key",
+    "secret_key": "your-secret-key"
 }
 ```
 
@@ -134,11 +135,11 @@ screenshotone markdown "# Hello World" -o hello.png
 
 ## Output Options
 
-| Option | Description |
-|--------|-------------|
-| `-o, --output <file>` | Save to file |
-| `--stdout` | Output binary to stdout (for piping) |
-| `--json` | Output signed URL as JSON |
+| Option                | Description                          |
+| --------------------- | ------------------------------------ |
+| `-o, --output <file>` | Save to file                         |
+| `--stdout`            | Output binary to stdout (for piping) |
+| `--json`              | Output signed URL as JSON            |
 
 ### Examples
 
@@ -158,203 +159,203 @@ screenshotone take https://example.com --json
 
 ### Viewport
 
-| Option | Description |
-|--------|-------------|
-| `--viewport-width` | Width in pixels |
-| `--viewport-height` | Height in pixels |
-| `--viewport-device` | Device to emulate |
-| `--viewport-mobile` | Mobile viewport |
-| `--viewport-has-touch` | Touch support |
-| `--viewport-landscape` | Landscape orientation |
+| Option                  | Description               |
+| ----------------------- | ------------------------- |
+| `--viewport-width`      | Width in pixels           |
+| `--viewport-height`     | Height in pixels          |
+| `--viewport-device`     | Device to emulate         |
+| `--viewport-mobile`     | Mobile viewport           |
+| `--viewport-has-touch`  | Touch support             |
+| `--viewport-landscape`  | Landscape orientation     |
 | `--device-scale-factor` | Scale factor (1, 2, or 3) |
 
 ### Format & Quality
 
-| Option | Description |
-|--------|-------------|
-| `--format` | png, jpg, webp, gif, pdf, html |
-| `--image-quality` | Quality 1-100 (jpg, webp) |
-| `--image-width` | Resize width |
-| `--image-height` | Resize height |
-| `--omit-background` | Transparent background |
+| Option              | Description                    |
+| ------------------- | ------------------------------ |
+| `--format`          | png, jpg, webp, gif, pdf, html |
+| `--image-quality`   | Quality 1-100 (jpg, webp)      |
+| `--image-width`     | Resize width                   |
+| `--image-height`    | Resize height                  |
+| `--omit-background` | Transparent background         |
 
 ### Full Page
 
-| Option | Description |
-|--------|-------------|
-| `--full-page` | Capture full page |
-| `--full-page-scroll` | Scroll before capture |
-| `--full-page-scroll-delay` | Delay between scrolls |
-| `--full-page-max-height` | Maximum height |
-| `--full-page-algorithm` | Algorithm to use |
+| Option                      | Description             |
+| --------------------------- | ----------------------- |
+| `--full-page`               | Capture full page       |
+| `--full-page-scroll`        | Scroll before capture   |
+| `--full-page-scroll-delay`  | Delay between scrolls   |
+| `--full-page-max-height`    | Maximum height          |
+| `--full-page-algorithm`     | Algorithm to use        |
 | `--capture-beyond-viewport` | Capture beyond viewport |
 
 ### PDF Options
 
-| Option | Description |
-|--------|-------------|
+| Option                   | Description        |
+| ------------------------ | ------------------ |
 | `--pdf-print-background` | Include background |
-| `--pdf-fit-one-page` | Fit to one page |
+| `--pdf-fit-one-page`     | Fit to one page    |
 
 ### Blocking
 
-| Option | Description |
-|--------|-------------|
-| `--block-ads` | Block advertisements |
-| `--block-cookie-banners` | Block cookie banners |
-| `--block-chats` | Block chat widgets |
-| `--block-trackers` | Block trackers |
-| `--block-banners-by-heuristics` | Block banners |
-| `--block-requests` | Block URLs (array) |
-| `--block-resources` | Block resource types |
+| Option                          | Description          |
+| ------------------------------- | -------------------- |
+| `--block-ads`                   | Block advertisements |
+| `--block-cookie-banners`        | Block cookie banners |
+| `--block-chats`                 | Block chat widgets   |
+| `--block-trackers`              | Block trackers       |
+| `--block-banners-by-heuristics` | Block banners        |
+| `--block-requests`              | Block URLs (array)   |
+| `--block-resources`             | Block resource types |
 
 ### Selectors
 
-| Option | Description |
-|--------|-------------|
-| `--selector` | Element to capture |
-| `--hide-selectors` | Elements to hide |
-| `--wait-for-selector` | Wait for element |
-| `--scroll-into-view` | Scroll element into view |
-| `--error-on-selector-not-found` | Error if not found |
+| Option                          | Description              |
+| ------------------------------- | ------------------------ |
+| `--selector`                    | Element to capture       |
+| `--hide-selectors`              | Elements to hide         |
+| `--wait-for-selector`           | Wait for element         |
+| `--scroll-into-view`            | Scroll element into view |
+| `--error-on-selector-not-found` | Error if not found       |
 
 ### Timing
 
-| Option | Description |
-|--------|-------------|
-| `--delay` | Delay before capture (ms) |
-| `--timeout` | Request timeout (ms) |
-| `--navigation-timeout` | Navigation timeout (ms) |
-| `--wait-until` | Wait for events |
+| Option                 | Description               |
+| ---------------------- | ------------------------- |
+| `--delay`              | Delay before capture (ms) |
+| `--timeout`            | Request timeout (ms)      |
+| `--navigation-timeout` | Navigation timeout (ms)   |
+| `--wait-until`         | Wait for events           |
 
 ### Caching
 
-| Option | Description |
-|--------|-------------|
-| `--cache` | Enable caching |
+| Option        | Description          |
+| ------------- | -------------------- |
+| `--cache`     | Enable caching       |
 | `--cache-ttl` | Cache TTL in seconds |
-| `--cache-key` | Custom cache key |
+| `--cache-key` | Custom cache key     |
 
 ### Storage (S3)
 
-| Option | Description |
-|--------|-------------|
-| `--store` | Store to S3 |
-| `--storage-path` | Storage path |
-| `--storage-bucket` | Bucket name |
-| `--storage-access-key-id` | AWS access key |
-| `--storage-secret-access-key` | AWS secret key |
-| `--storage-endpoint` | Custom endpoint |
-| `--storage-class` | Storage class |
-| `--storage-acl` | ACL |
-| `--storage-return-location` | Return location |
+| Option                        | Description     |
+| ----------------------------- | --------------- |
+| `--store`                     | Store to S3     |
+| `--storage-path`              | Storage path    |
+| `--storage-bucket`            | Bucket name     |
+| `--storage-access-key-id`     | AWS access key  |
+| `--storage-secret-access-key` | AWS secret key  |
+| `--storage-endpoint`          | Custom endpoint |
+| `--storage-class`             | Storage class   |
+| `--storage-acl`               | ACL             |
+| `--storage-return-location`   | Return location |
 
 ### Request
 
-| Option | Description |
-|--------|-------------|
-| `--user-agent` | Custom user agent |
-| `--authorization` | Authorization header |
-| `--proxy` | Proxy URL |
-| `--cookies` | Cookies (array) |
-| `--headers` | Headers (array) |
-| `--time-zone` | Time zone |
-| `--ip-country-code` | IP country code |
-| `--bypass-csp` | Bypass CSP |
+| Option              | Description          |
+| ------------------- | -------------------- |
+| `--user-agent`      | Custom user agent    |
+| `--authorization`   | Authorization header |
+| `--proxy`           | Proxy URL            |
+| `--cookies`         | Cookies (array)      |
+| `--headers`         | Headers (array)      |
+| `--time-zone`       | Time zone            |
+| `--ip-country-code` | IP country code      |
+| `--bypass-csp`      | Bypass CSP           |
 
 ### Geolocation
 
-| Option | Description |
-|--------|-------------|
-| `--geolocation-latitude` | Latitude |
-| `--geolocation-longitude` | Longitude |
-| `--geolocation-accuracy` | Accuracy in meters |
+| Option                    | Description        |
+| ------------------------- | ------------------ |
+| `--geolocation-latitude`  | Latitude           |
+| `--geolocation-longitude` | Longitude          |
+| `--geolocation-accuracy`  | Accuracy in meters |
 
 ### Rendering
 
-| Option | Description |
-|--------|-------------|
-| `--dark-mode` | Dark mode |
-| `--reduced-motion` | Reduced motion |
-| `--media-type` | screen or print |
-| `--styles` | Custom CSS |
-| `--scripts` | Custom JavaScript |
-| `--request-gpu-rendering` | GPU rendering |
-| `--ignore-host-errors` | Ignore host errors |
+| Option                    | Description        |
+| ------------------------- | ------------------ |
+| `--dark-mode`             | Dark mode          |
+| `--reduced-motion`        | Reduced motion     |
+| `--media-type`            | screen or print    |
+| `--styles`                | Custom CSS         |
+| `--scripts`               | Custom JavaScript  |
+| `--request-gpu-rendering` | GPU rendering      |
+| `--ignore-host-errors`    | Ignore host errors |
 
 ### Clipping
 
-| Option | Description |
-|--------|-------------|
-| `--clip-x` | X coordinate |
-| `--clip-y` | Y coordinate |
-| `--clip-width` | Width |
-| `--clip-height` | Height |
+| Option          | Description  |
+| --------------- | ------------ |
+| `--clip-x`      | X coordinate |
+| `--clip-y`      | Y coordinate |
+| `--clip-width`  | Width        |
+| `--clip-height` | Height       |
 
 ### Metadata
 
-| Option | Description |
-|--------|-------------|
-| `--metadata-image-size` | Include image size |
-| `--metadata-fonts` | Include fonts |
-| `--metadata-open-graph` | Include Open Graph |
-| `--metadata-page-title` | Include page title |
-| `--metadata-content` | Include content |
-| `--metadata-http-response-status-code` | Include status |
-| `--metadata-http-response-headers` | Include headers |
+| Option                                 | Description        |
+| -------------------------------------- | ------------------ |
+| `--metadata-image-size`                | Include image size |
+| `--metadata-fonts`                     | Include fonts      |
+| `--metadata-open-graph`                | Include Open Graph |
+| `--metadata-page-title`                | Include page title |
+| `--metadata-content`                   | Include content    |
+| `--metadata-http-response-status-code` | Include status     |
+| `--metadata-http-response-headers`     | Include headers    |
 
 ### Async & Webhooks
 
-| Option | Description |
-|--------|-------------|
-| `--async` | Async execution |
-| `--webhook-url` | Webhook URL |
-| `--webhook-sign` | Sign webhook |
+| Option           | Description     |
+| ---------------- | --------------- |
+| `--async`        | Async execution |
+| `--webhook-url`  | Webhook URL     |
+| `--webhook-sign` | Sign webhook    |
 
 ### Failure
 
-| Option | Description |
-|--------|-------------|
-| `--fail-if-content-contains` | Fail on content |
+| Option                          | Description       |
+| ------------------------------- | ----------------- |
+| `--fail-if-content-contains`    | Fail on content   |
 | `--fail-if-gpu-rendering-fails` | Fail on GPU error |
 
 ### Vision (OpenAI)
 
-| Option | Description |
-|--------|-------------|
-| `--openai-api-key` | OpenAI API key |
-| `--vision-prompt` | Vision prompt |
-| `--vision-max-tokens` | Max tokens |
+| Option                | Description    |
+| --------------------- | -------------- |
+| `--openai-api-key`    | OpenAI API key |
+| `--vision-prompt`     | Vision prompt  |
+| `--vision-max-tokens` | Max tokens     |
 
 ### Animation Options
 
-| Option | Description |
-|--------|-------------|
-| `--duration` | Duration in seconds |
-| `--scenario` | Animation scenario |
-| `--width` | Video width |
-| `--height` | Video height |
-| `--aspect-ratio` | Aspect ratio |
+| Option           | Description         |
+| ---------------- | ------------------- |
+| `--duration`     | Duration in seconds |
+| `--scenario`     | Animation scenario  |
+| `--width`        | Video width         |
+| `--height`       | Video height        |
+| `--aspect-ratio` | Aspect ratio        |
 
 ### Scrolling Animation
 
-| Option | Description |
-|--------|-------------|
-| `--scroll-delay` | Scroll delay |
-| `--scroll-duration` | Scroll duration |
-| `--scroll-start-delay` | Start delay |
-| `--scroll-start-immediately` | Start immediately |
-| `--scroll-back` | Scroll back |
-| `--scroll-back-after-duration` | Scroll back after |
-| `--scroll-back-algorithm` | Scroll back algorithm |
-| `--scroll-complete` | Complete scroll |
-| `--scroll-by` | Scroll by pixels |
-| `--scroll-easing` | Easing function |
-| `--scroll-stop-after-duration` | Stop after duration |
-| `--scroll-try-navigate` | Navigate on scroll |
-| `--scroll-navigate-after` | Navigate after |
-| `--scroll-navigate-to-url` | Navigate URL |
-| `--scroll-navigate-link-hints` | Link hints |
+| Option                         | Description           |
+| ------------------------------ | --------------------- |
+| `--scroll-delay`               | Scroll delay          |
+| `--scroll-duration`            | Scroll duration       |
+| `--scroll-start-delay`         | Start delay           |
+| `--scroll-start-immediately`   | Start immediately     |
+| `--scroll-back`                | Scroll back           |
+| `--scroll-back-after-duration` | Scroll back after     |
+| `--scroll-back-algorithm`      | Scroll back algorithm |
+| `--scroll-complete`            | Complete scroll       |
+| `--scroll-by`                  | Scroll by pixels      |
+| `--scroll-easing`              | Easing function       |
+| `--scroll-stop-after-duration` | Stop after duration   |
+| `--scroll-try-navigate`        | Navigate on scroll    |
+| `--scroll-navigate-after`      | Navigate after        |
+| `--scroll-navigate-to-url`     | Navigate URL          |
+| `--scroll-navigate-link-hints` | Link hints            |
 
 ## Docker Usage
 
