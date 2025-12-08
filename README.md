@@ -5,8 +5,8 @@ A command line interface to integrate [ScreenshotOne (the screenshot API for dev
 ScreenshotOne is [one of the best screenshot APIs](https://screenshotone.com/blog/best-screenshot-apis/), it supports:
 
 -   rendering (full page, too) screenshots of URLs, including HTML and Markdown;
--   rendering (PDFs of URLs or from HTML)[https://screenshotone.com/pdf-generation-api/];
--   rendering (scrolling screenshots of URLs)[https://screenshotone.com/scrolling-screenshots/];
+-   rendering [PDFs of URLs or from HTML](https://screenshotone.com/pdf-generation-api/);
+-   rendering [scrolling screenshots of URLs](https://screenshotone.com/scrolling-screenshots/);
 -   rendering short videos of URLs;
 -   blocking chat, banners and ads;
 -   and many more.
