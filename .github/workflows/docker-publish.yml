@@ -33,25 +33,10 @@ jobs:
                       ${{ secrets.DOCKER_HUB_USERNAME }}/cli:latest
                       ${{ secrets.DOCKER_HUB_USERNAME }}/cli:${{ github.sha }}
 
-            - name: Read README.md
-              id: readme
-              run: |
-                  CONTENT=$(jq -Rs . < README.md)
-                  echo "content=$CONTENT" >> $GITHUB_OUTPUT
-
             - name: Update Docker Hub description
-              env:
-                  DOCKER_HUB_USERNAME: ${{ secrets.DOCKER_HUB_USERNAME }}
-                  DOCKER_HUB_TOKEN: ${{ secrets.DOCKER_HUB_TOKEN }}
-                  README_CONTENT: ${{ steps.readme.outputs.content }}
-              run: |
-                  TOKEN=$(curl -s -X POST \
-                    -H "Content-Type: application/json" \
-                    -d "{\"username\": \"${DOCKER_HUB_USERNAME}\", \"password\": \"${DOCKER_HUB_TOKEN}\"}" \
-                    https://hub.docker.com/v2/users/login/ | jq -r '.token')
-
-                  curl -s -X PATCH \
-                    -H "Content-Type: application/json" \
-                    -H "Authorization: JWT ${TOKEN}" \
-                    https://hub.docker.com/v2/repositories/${DOCKER_HUB_USERNAME}/cli/ \
-                    -d "{\"full_description\": ${README_CONTENT} }"
+              uses: peter-evans/dockerhub-description@v4
+              with:
+                  username: ${{ secrets.DOCKER_HUB_USERNAME }}
+                  password: ${{ secrets.DOCKER_HUB_TOKEN }}
+                  repository: ${{ secrets.DOCKER_HUB_USERNAME }}/cli
+                  readme-filepath: ./README.md
