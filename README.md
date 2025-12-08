@@ -6,7 +6,7 @@ ScreenshotOne is [one of the best screenshot APIs](https://screenshotone.com/blo
 
 -   rendering (full page, too) screenshots of URLs, including HTML and Markdown;
 -   rendering (PDFs of URLs or from HTML)[https://screenshotone.com/pdf-generation-api/];
--   rendering [scrolling screenshots of URLs](https://screenshotone.com/scrolling-screenshots/);
+-   rendering (scrolling screenshots of URLs)[https://screenshotone.com/scrolling-screenshots/];
 -   rendering short videos of URLs;
 -   blocking chat, banners and ads;
 -   and many more.
@@ -29,6 +29,8 @@ docker build -t screenshotone-cli .
 
 ## Configuration
 
+[Sign up](https://dash.screenshotone.com/sign-up/) to get your access key and secret key.
+
 ### Environment Variables
 
 ```bash
@@ -36,7 +38,7 @@ export SCREENSHOTONE_ACCESS_KEY="your-access-key"
 export SCREENSHOTONE_SECRET_KEY="your-secret-key"
 ```
 
-### Config File
+### Configuration File
 
 Create `~/.screenshotone/config.json`:
 
@@ -51,6 +53,13 @@ Create `~/.screenshotone/config.json`:
 
 ```bash
 screenshotone take https://example.com --access-key=xxx --secret-key=yyy
+```
+
+If you are using Docker:
+
+```bash
+docker run -e SCREENSHOTONE_ACCESS_KEY=xxx -e SCREENSHOTONE_SECRET_KEY=yyy \
+  screenshotone/cli take https://example.com
 ```
 
 ## Commands
