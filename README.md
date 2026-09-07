@@ -24,7 +24,7 @@ bun install
 ### Using Docker
 
 ```bash
-docker build -t screenshotone-cli .
+docker build -t screenshotone/cli .
 ```
 
 ## Configuration
